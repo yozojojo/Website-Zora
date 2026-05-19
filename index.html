@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naruto Character</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+       body {
+            background: radial-gradient(circle at top, rgba(255,179,0,1) 0%, rgba(59,130,246,1) 60%, #0f172a 100%);
+            color: white;
+            line-height: 1.6;
+        }
+
+       body {
+            cursor: none;
+        }
+
+        #chakraCursor {
+           position: fixed;
+           width: 60px;
+           height: 60px;
+           pointer-events: none;
+           z-index: 9999;
+           transform: translate(-50%, -50%);
+        }
+
+    /* inti chakra */
+       #chakraCursor::before {
+           content: "";
+           position: absolute;
+           width: 20px;
+           height: 20px;
+           background: orange;
+           border-radius: 50%;
+           top: 50%;
+           left: 50%;
+           transform: translate(-50%, -50%);
+           box-shadow: 0 0 15px orange, 0 0 30px #38bdf8;
+        }
+
+    /* aura luar */
+       #chakraCursor::after {
+           content: "";
+           position: absolute;
+           width: 60px;
+           height: 60px;
+           border: 2px solid rgba(255,140,0,0.5);
+           border-radius: 50%;
+           animation: chakraRotate 4s linear infinite;
+           box-shadow: 0 0 25px orange, inset 0 0 20px rgba(255,140,0,0.5);
+        }
+
+    /* animasi muter */
+       @keyframes chakraRotate {
+       from {
+          transform: rotate(0deg);
+       }
+       to {
+          transform: rotate(360deg);
+       }
+       }
+
+       .trail {
+          position: fixed;
+          width: 15px;
+          height: 15px;
+          background: radial-gradient(circle, orange, transparent);
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 9998;
+          animation: fadeOut 0.5s linear forwards;
+       }
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(2);
+    }
+}
+        /* Navbar */
+        nav {
+            background: black;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: orange;
+        }
+
+        nav a.active {
+            color: orange;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: radial-gradient(circle, #fb923c, #1e293b);
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            margin-top: 10px;
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .hero button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            border: none;
+            background: orange;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero button:hover {
+            background: #38bdf8;
+            color: white;
+        }
+
+        /* Content Sections */
+        .content {
+            padding: 60px 50px;
+            min-height: 60vh;
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        .content h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+
+        /* Characters Section */
+        .characters {
+            padding: 60px 50px;
+        }
+
+        .characters h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 25px orange, 0 0 50px rgba(255,140,0,0.5);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin-top: 10px;
+        }
+
+        .card p {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .card button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            border: none;
+            background: orange;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card button:hover {
+            background: #38bdf8;
+            color: white;
+        }
+
+        button:hover {
+            box-shadow: 0 0 15px orange, 0 0 30px #38bdf8;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: #1e293b;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .contact-item:hover {
+            box-shadow: 0 0 15px orange;
+        }
+
+        .contact-item i {
+            font-size: 24px;
+            color: orange;
+            margin-bottom: 10px;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .contact-item a:hover {
+            color: orange;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: black;
+            margin-top: 50px;
+        }
+
+        .hero,
+        .content,
+        .characters {
+            background: transparent !important;
+        }
+
+        body::before,
+        body::after,
+        #chakraCursor,
+        .trail {
+            pointer-events: none !important;
+        }
+
+        .hero img {
+            width: 700px;
+            margin-top: 20px;
+            border-radius: 20px;
+            max-width: 95%;
+
+        /* depth */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+
+        /* glow Naruto */
+            filter: drop-shadow(0 0 20px rgba(255,140,0,0.7));
+            transition: 0.4s;
+        }
+
+        .hero img::after {
+           content: "";
+           position: absolute;
+           width: 350px;
+           height: 350px;
+           background: radial-gradient(circle, rgba(255,140,0,0.4), transparent 70%);
+           z-index: -1;
+        }
+
+       @media (max-width: 600px) {
+       .hero img {
+           width: 90%;
+        }
+        }
+
+       /* efek hover biar hidup */
+       .hero img:hover {
+           transform: scale(1.08) rotate(1deg);
+           box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+           filter: drop-shadow(0 0 40px orange);
+        }
+
+        .about-content img {
+           width: 400px;             
+           max-width: 100%;
+           display: block;
+           margin: 20px auto;         
+           border-radius: 40%;        
+           box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+           border: 3px solid orange;
+           transition: 0.3s;
+        }
+
+        /* efek hover */
+        .about-content img:hover {
+           transform: scale(1.08);
+           box-shadow: 0 0 25px orange, 0 0 50px rgba(255,140,0,0.6);
+        }
+        
+        .about-name{
+           text-align: center;
+           font-size: 20px;
+           font-weight: 600;
+           color: orange;
+           margin-bottom: 15px;
+           text-shadow: 0 0 10px rgba(255,140,0,0,7)
+         }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="#" onclick="showSection('home')" class="active">Home</a>
+        <a href="#" onclick="showSection('characters')">Characters</a>
+        <a href="#" onclick="showSection('about')">About</a>
+        <a href="#" onclick="showSection('contact')">Contact</a>
+    </nav>
+
+    <!-- Hero/Home -->
+    <section id="home" class="hero content active">
+        <h1>Naruto Universe</h1>
+        <img src="all character.jpeg" alt="Naruto">
+        <p>Temukan karakter favoritmu</p>
+        <button onclick="showSection('characters')">CHARACTERS</button>
+    </section>
+
+    <!-- Characters -->
+    <section id="characters" class="characters content">
+        <h2>Karakter Populer</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="naruto.jpg.jpeg" alt="Naruto Uzumaki">
+                <h3>Naruto Uzumaki</h3>
+                <p>Hokage ke-7 dari Konoha</p>
+                <button onclick="showDetail('Naruto Uzumaki','Naruto Uzumaki adalah ninja dari Desa Konoha yang bercita-cita menjadi Hokage sejak kecil. Ia adalah jinchuriki dari Kurama (Rubah Ekor Sembilan) yang membuatnya dijauhi di masa kecil. Namun dengan kerja keras, semangat pantang menyerah, dan tekad yang kuat, Naruto berhasil mendapatkan kepercayaan semua orang. Ia dikenal sebagai ninja yang ceria, berani, dan selalu melindungi teman-temannya. Pada akhirnya, Naruto berhasil menjadi Hokage ke-7.')">Lihat Detail</button>
+            </div>
+
+            <div class="card">
+                <img src="sasuke.jpeg" alt="Sasuke Uchiha">
+                <h3>Sasuke Uchiha</h3>
+                <p>Pengguna Sharingan</p>
+                <button onclick="showDetail('Sasuke Uchiha','Sasuke Uchiha adalah anggota klan Uchiha yang memiliki kemampuan Sharingan yang sangat kuat. Ia kehilangan seluruh keluarganya akibat tragedi yang dilakukan oleh kakaknya sendiri, Itachi Uchiha. Hal ini membuat Sasuke tumbuh dengan rasa dendam dan keinginan untuk menjadi kuat. Ia sempat meninggalkan desa untuk mencari kekuatan, namun akhirnya kembali dan membantu melindungi dunia shinobi. Sasuke dikenal sebagai ninja yang dingin, cerdas, dan sangat kuat.')">Lihat Detail</button>
+            </div>
+
+            <div class="card">
+                <img src="sakura.jpeg" alt="Sakura Haruno">
+                <h3>Sakura Haruno</h3>
+                <p>Ahli medis ninja</p>
+                <button onclick="showDetail('Sakura Haruno','Sakura Haruno adalah kunoichi dari Konoha yang dikenal karena kecerdasannya dan kemampuan medisnya yang luar biasa. Ia merupakan murid dari Tsunade, Hokage kelima, yang mengajarkannya teknik medis dan kekuatan fisik tingkat tinggi. Awalnya Sakura dianggap lemah, namun ia berkembang menjadi ninja yang sangat kuat dan mandiri. Sakura juga dikenal karena kepeduliannya terhadap teman-temannya, terutama Naruto dan Sasuke.')">Lihat Detail</button>
+            </div>
+
+            <div class="card">
+                <img src="kakashi.jpeg" alt="Kakashi Hatake">
+                <h3>Kakashi Hatake</h3>
+                <p>Ninja peniru legendaris</p>
+                <button onclick="showDetail('Kakashi Hatake','Kakashi Hatake adalah ninja legendaris dari Konoha yang dikenal sebagai Ninja Peniru karena kemampuannya meniru berbagai teknik. Ia adalah mantan Hokage ke-6 dan guru dari Tim 7 yang terdiri dari Naruto, Sasuke, dan Sakura. Kakashi memiliki Sharingan yang membuatnya sangat kuat dan strategis dalam bertarung. Ia dikenal sebagai sosok yang santai, bijaksana, namun sangat serius saat menghadapi bahaya.')">Lihat Detail</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="content">
+        <h2>Tentang Aku</h2>
+        <div class="about-content">
+            <p>Haloo Semuaa aku Zora Haura Zanzabila biasa dipanggil dengan Jojo dan aku adalah pembuat website ini</p>
+            <img src="jojo.jpeg" alt="ini Akuuu"
+            <p class="about-name">Ini Akuuu ✨</p>
+            <p>Aku lahir di Jakarta pada tanggal 17 Desember 2008 dan saat ini berusia 17 tahun. Aku bersekolah di SMAN 74 Jakarta. Aku memiliki berbagai hobi, salah satunya bermain alat musik, serta menonton anime dan membaca manga. Kegiatan ini biasanya aku lakukan di waktu luang. Karena kecintaan saya terhadap anime, khususnya Naruto hehe, aku jadi kepikiran untuk membuat website ini</p>
+            <p>Tujuan aku membuat website ini adalah untuk memperkenalkan beberapa karakter yang ada dalam anime Naruto, sekaligus berbagi informasi ke orang lain yang mungkin punya minat yang sama. Harapannya, website ini bisa jadi tempat yang seru dan bermanfaat buat para penggemar Naruto.</p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="content">
+        <h2>Hubungi Aku</h2>
+        <div class="contact-container">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <strong>Email</strong><br>
+                    <a href="mailto:jirow@example.com">jirow@gmail.com</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <div>
+                    <strong>WhatsApp</strong><br>
+                    <a href="https://wa.me/6285717295440">+62 857-1729-5440</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-instagram"></i>
+                <div>
+                    <strong>Instagram</strong><br>
+                    <a href="https://instagram.com/zoraznza" target="_blank">@zoraznza</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-tiktok"></i>
+                <div>
+                    <strong>TikTok</strong><br>
+                    <a href="https://tiktok.com/@jirow.w" target="_blank">@jirow.w</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Naruto Character Website</p>
+    </footer>
+
+    <!-- Modal Detail Character -->
+<div id="modalDetail" style="
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+">
+    <div style="
+        background:#1e293b;
+        padding:30px;
+        border-radius:15px;
+        max-width:400px;
+        width:90%;
+        text-align:center;
+        position:relative;
+    ">
+        <span onclick="closeModal()" style="
+            position:absolute;
+            top:10px;
+            right:15px;
+            cursor:pointer;
+            font-size:20px;
+        ">✖</span>
+
+        <h2 id="modalName"></h2>
+        <p id="modalDesc"></p>
+    </div>
+</div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all nav links
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Add active class to clicked nav link (if exists)
+            const clickedLink = event ? event.target.closest('nav a') : null;
+            if (clickedLink) {
+                clickedLink.classList.add('active');
+            }
+        }
+    </script>
+    <script>
+            document.addEventListener("mousemove", function(e) {
+            const cursor = document.getElementById("chakraCursor");
+            cursor.style.left = e.clientX + "px";
+            cursor.style.top = e.clientY + "px";
+
+    // bikin trail chakra
+            const trail = document.createElement("div");
+            trail.classList.add("trail");
+            trail.style.left = e.clientX + "px";
+            trail.style.top = e.clientY + "px";
+
+    document.body.appendChild(trail);
+
+    setTimeout(() => {
+        trail.remove();
+    }, 500);
+    });
+    </script>
+    <script>
+    function showDetail(name, desc) {
+            document.getElementById("modalName").innerText = name;
+            document.getElementById("modalDesc").innerText = desc;
+            document.getElementById("modalDetail").style.display = "flex";
+    }
+
+    function closeModal() {
+            document.getElementById("modalDetail").style.display = "none";
+    }
+   </script>
+<div id="chakraCursor"></div>
+
+</body>
+</html>
